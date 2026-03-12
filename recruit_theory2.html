@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>แบบทดสอบความรู้ทั่วไปผู้สมัครขับรถ(ทฤษฎี) : Recruitment</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        .math-section .question-item  {
+            display: flex;
+            align-items: center;
+            justify-content: space-between; /* โจทย์อยู่ซ้าย ช่องกรอกอยู่ขวา */
+            margin-bottom: 12px;
+        }
+
+        .math-section .question-item p {
+            margin: 0;
+            margin-left: 20px;      /* ระยะห่างจากกรอบซ้าย */
+            flex-grow: 1;           /* ให้โจทย์ยาวเต็มพื้นที่ */
+        }
+
+        .math-section .question-item input[type="number"] {
+            width: 100px;               /* ความกว้างกล่องใส่คำตอบ */ 
+            height: 40px;              
+            margin-left: 10px;          /* ระยะห่างจากกรอบซ้าย */
+            margin-right: 20px;         /* ระยะห่างจากกรอบขวา */
+            padding: 4px;               /* เพิ่มความสบายมือเวลาพิมพ์ */
+            font-size: 15px;            /* ขนาดตัวอักษร */
+            box-sizing: border-box;     /* ให้ padding ไม่ทำให้ขนาดเกิน */
+        }
+
+        /* ส่วนครอบทั้งหมดของแบบฝึกเขียนภาษาอังกฤษ */
+        .writing-section {
+            margin-top: 20px;                       /* เว้นระยะห่างด้านบน (จากเนื้อหาก่อนหน้า) */
+            font-family: 'Sarabun', sans-serif;     /* ใช้ฟอนต์ Sarabun ถ้าไม่มีให้ใช้ sans-serif */
+        }
+
+        /* กล่องคำถามแต่ละข้อ (โจทย์ + ช่องกรอก) */
+        .writing-item {
+            display: flex;           /* Flexbox container */              
+            align-items: center;     /* จัดกึ่งกลางในแนวตั้ง */
+            margin-bottom: 10px;     /* เว้นระยะห่างด้านล่างแต่ละข้อ */
+        }
+
+        /* สไตล์ของข้อความโจทย์ (เลขข้อ + คำถาม) */
+        .writing-item span {
+            text-align: left;       /*คำถามชิดซ้าย*/
+            width: 100px;           /* กำหนดความกว้างของโจทย์ให้เท่ากัน */
+        }
+
+        /* ช่องกรอกคำตอบของแต่ละข้อ */
+        .writing-item input[type="text"] {
+            flex-grow: 1;                           /* ให้ช่องกรอกยืดเต็มที่ */
+            padding: 4px 8px;                       /* ระยะห่างด้านในของช่องกรอก */
+            font-size: 14px;                        /* ขนาดตัวอักษรในช่อง */
+            border: none;                           /* ไม่ใช้กรอบกล่องปกติ */
+            border-bottom: 1px solid #000;       /* ให้เป็นเส้นขีดเหมือนให้เขียน */
+            outline: none;                           /* เอาเส้นขอบฟ้าเวลา focus ออก */
+        }
+
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h3>แบบทดสอบความรู้ทั่วไปผู้สมัครขับรถ(รถบรรทุก,รถยนต์)</h3>
+        <div class="instructions">
+            <h5><u>คำชี้แจง</u></h5>
+            <ol>
+                <li>แบบทดสอบมีทั้งหมด 50 ข้อ 100 คะแนน  (ข้อละ 2 คะแนน) เวลาในการทดสอบ 1.30 ชม. </li>
+                <li>เกณฑ์การประเมินผู้เข้าทดสอบจะต้องทำคะแนนได้ 70 คะแนน ขึ้นไป จึงจะถือว่า ผ่านการทดสอบ</li>
+                <li>ถ้าไม่ผ่านการทดสอบครั้งที่ 1 ให้ทดสอบครั้งที่ 2 และ 3 ถ้าผ่านการทดสอบในครั้งที่ 2 หรือ 3  ผลการประเมินจะได้ 70 คะแนนเท่านั้นและถ้าทดสอบครั้งที่ 3 ไม่ผ่าน ถือว่าไม่ผ่านการทดสอบในครั้งนี้</li>
+            </ol>
+        </div>
+        <h4><u>ตอนที่ 1 ความรู้ทั่วไปเกี่ยวกับสัญญาณเตือนบนรถ ป้ายจราจรประเภทบังคับ และประเภทเตือน</u></h4>
+        <h4>คำสั่ง : จงเลือกคำตอบที่ถูกต้องที่สุดในแต่ละข้อ</h4>
+
+                <div class="candidate-header" style="background: white; padding: 20px; border-radius: 12px; margin-bottom: 25px; border: 1px solid #e0e0e0; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div style="background: #28a745; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px;">
+                    <i class="fas fa-user">👤</i> </div>
+                <div>
+                    <h3 style="margin: 0; color: #333; font-size: 1.2rem;">
+                        ผู้เข้าสอบ: <span id="display-fullname" style="color: #28a745;">กำลังดึงข้อมูล...</span>
+                    </h3>
+                    <p style="margin: 5px 0 0 0; color: #666; font-size: 0.9rem;">
+                        <strong>เลขบัตร:</strong> <span id="display-idcard">-</span> | 
+                        <strong>รอบที่:</strong> <span id="display-attempt" style="color: #d9534f; font-weight: bold;">1</span>
+                    </p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 15px; border-top: 1px dashed #ddd; padding-top: 10px; text-align: right;">
+                <small style="color: #999;">ไม่ใช่ชื่อของคุณ? </small>
+                <button type="button" onclick="logout()" style="background: none; border: none; color: #d9534f; cursor: pointer; text-decoration: underline; font-size: 0.85rem; padding: 0;">
+                    คลิกเพื่อสแกนใหม่
+                </button>
+            </div>
+        </div>
+
+        <form id="questionsForm">
+            <div class="question-item">
+                <p>1. สัญลักษณ์ไฟเตือนดังรูปนี้ มีความหมายว่าอย่างไร</p>
+                <img src="images/engineoil.jpg" alt="กำลังแรงดันน้ำมันเครื่องต่ำ" style="max-width: 100%; width: 320px; height: auto; border:1px solid #ddd; border-radius: 10px; padding:5px; margin-bottom:10px;">
+                <label class="option-box">
+                    <input type="radio" name="q1" value="ก"/> 
+                    <span> ก. ระดับน้ำมันเบรก</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q1" value="ข"/>
+                    <span> ข. ระดับน้ำหล่อเย็น</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q1" value="ค"/>
+                    <span> ค. กำลังแรงดันน้ำมันเครื่องต่ำ</span>
+                </label>
+            </div>
+
+            <div class="question-item">
+                <p>2. สัญญาณไฟเตือนดังรูปนี้ มีความหมายว่าอย่างไร</p>
+                <img src="images/exhaustbrake.png" alt="เบรกไอเสีย" style="max-width: 100%; width: 320px; height: auto; border:1px solid #ddd; border-radius: 10px; padding:5px; margin-bottom:10px;">
+                <label class="option-box">
+                    <input type="radio" name="q2" value="ก"/> 
+                    <span> ก. เบรกไอเสีย</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q2" value="ข"/>
+                    <span> ข. เบรกหางพ่วง</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q2" value="ค"/>
+                    <span> ค. เบรกลม</span>
+                </label>
+            </div>
+
+            <div class="question-item">
+                <p>3. สัญญาณไฟเตือนดังรูปนี้ มีความหมายว่าอย่างไร</p>
+                <img src="images/seatbelt.png" alt="เข็มขัดนิรภัย" style="max-width: 100%; width: 320px; height: auto; border:1px solid #ddd; border-radius: 10px; padding:5px; margin-bottom:10px;">
+                <label class="option-box">
+                    <input type="radio" name="q3" value="ก"/> 
+                    <span> ก. ที่นั่งสำหรับเด็ก</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q3" value="ข"/>
+                    <span> ข. ห้ามนั่ง</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q3" value="ค"/>
+                    <span> ค. เข็มขัดนิรภัย</span>
+                </label>
+            </div>
+
+            <div class="question-item">
+                <p>4. สัญญาณไฟเตือนดังรูปนี้ มีความหมายว่าอย่างไร</p>
+                <img src="images/highlight.png" alt="ไฟหน้าสูง" style="max-width: 100%; width: 320px; height: auto; border:1px solid #ddd; border-radius: 10px; padding:5px; margin-bottom:10px;">
+                <label class="option-box">
+                    <input type="radio" name="q4" value="ก"/> 
+                    <span> ก. ไฟหน้าต่ำ</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q4" value="ข"/>
+                    <span> ข. ไฟหน้าสูง</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q4" value="ค"/>
+                    <span> ค. ไฟตัดหมอก</span>
+                </label>
+            </div>
+
+            <div class="question-item">
+                <p>5. สัญญาณไฟเตือนดังรูปนี้ มีความหมายว่าอย่างไร</p>
+                <img src="images/batterynocharge.png" alt="ไฟไม่ชาร์จ" style="max-width: 100%; width: 320px; height: auto; border:1px solid #ddd; border-radius: 10px; padding:5px; margin-bottom:10px;">
+                <label class="option-box">
+                    <input type="radio" name="q5" value="ก"/> 
+                    <span> ก. ไฟฉุกเฉิน</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q5" value="ข"/>
+                    <span> ข. ไฟไม่ชาร์จ</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q5" value="ค"/>
+                    <span> ค. ไฟเทอร์โบ</span>
+                </label>
+                
+            </div>
+
+            <div class="question-item">
+                <p>6. สัญญาณไฟเตือนดังรูปนี้ มีความหมายว่าอย่างไร</p>
+                <img src="images/emergencylight.png" alt="ไฟฉุกเฉิน" style="max-width: 100%; width: 320px; height: auto; border:1px solid #ddd; border-radius: 10px; padding:5px; margin-bottom:10px;">
+                <label class="option-box">
+                    <input type="radio" name="q6" value="ก"/> 
+                    <span> ก. ไฟเลี้ยวซ้าย</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q6" value="ข"/>
+                    <span> ข. ไฟเลี้ยวขวา</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q6" value="ค"/>
+                    <span> ค. ไฟฉุกเฉิน</span>
+                </label>
+            </div>
+
+            <div class="question-item">
+                <p>7. สัญญาณไฟเตือนดังรูปนี้ มีความหมายว่าอย่างไร</p>
+                <img src="images/handlebrakr.png" alt="เบรกมือ" style="max-width: 100%; width: 320px; height: auto; border:1px solid #ddd; border-radius: 10px; padding:5px; margin-bottom:10px;">
+                <label class="option-box">
+                    <input type="radio" name="q7" value="ก"/> 
+                    <span> ก. เบรกลม</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q7" value="ข"/>
+                    <span> ข. เบรกมือ</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q7" value="ค"/>
+                    <span> ค. เบรกห่าง</span>
+                </label>
+            </div>
+
+            <div class="question-item">
+                <p>8. สัญญาณไฟเตือนดังรูปนี้ มีความหมายว่าอย่างไร</p>
+                <img src="images/oilbrake.png" alt="น้ำมันเบรก" style="max-width: 100%; width: 320px; height: auto; border:1px solid #ddd; border-radius: 10px; padding:5px; margin-bottom:10px;">
+                <label class="option-box">
+                    <input type="radio" name="q8" value="ก"/> 
+                    <span> ก. ระดับน้ำมันเครื่อง</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q8" value="ข"/>
+                    <span> ข. ระดับน้ำมันเบรก</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q8" value="ค"/>
+                    <span> ค. ระดับน้ำหล่อเย็น</span>
+                </label>
+            </div>
+
+            <div class="question-item">
+                <p>9. สัญญาณไฟเตือนดังรูปนี้ มีความหมายว่าอย่างไร</p>
+                <img src="images/coollant.png" alt="ระดับน้ำหล่อเย็น" style="max-width: 100%; width: 320px; height: auto; border:1px solid #ddd; border-radius: 10px; padding:5px; margin-bottom:10px;">
+                <label class="option-box">
+                    <input type="radio" name="q9" value="ก"/> 
+                    <span> ก. ระดับน้ำมันเครื่อง</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q9" value="ข"/>
+                    <span> ข. ระดับน้ำมันเบรก</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q9" value="ค"/>
+                    <span> ค. ระดับน้ำหล่อเย็น</span>
+                </label>
+            </div>
+
+            <div class="question-item">
+                <p>10. สัญญาณไฟเตือนดังรูปนี้ มีความหมายว่าอย่างไร</p>
+                <img src="images/engine.png" alt="เช็คเครื่องยนต์" style="max-width: 100%; width: 320px; height: auto; border:1px solid #ddd; border-radius: 10px; padding:5px; margin-bottom:10px;">
+                <label class="option-box">
+                    <input type="radio" name="q10" value="ก"/> 
+                    <span> ก. เช็คเครื่องยนต์</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q10" value="ข"/>
+                    <span> ข. เช็คไฟไม่ชาร์จ</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q10" value="ค"/>
+                    <span> ค. เช็คระบบแอร์</span>
+                </label>
+            </div>
+
+            <div class="question-item">
+                <p>11. ป้ายจราจรประเภทบังคับนี้ มีความหมายว่าอย่างไร</p>
+                <img src="images/noenter.png" alt="ห้ามเข้า" style="max-width: 100%; width: 320px; height: auto; border:1px solid #ddd; border-radius: 10px; padding:5px; margin-bottom:10px;">
+                <label class="option-box">
+                    <input type="radio" name="q11" value="ก"/> 
+                    <span> ก. ห้ามผ่าน</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q11" value="ข"/>
+                    <span> ข. ห้ามเข้า</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q11" value="ค"/>
+                    <span> ค. ห้ามตรงไป</span>
+                </label>
+            </div>
+
+            <div class="question-item">
+                <p>12. ป้ายจราจรประเภทบังคับนี้ มีความหมายว่าอย่างไร</p>
+                <img src="images/nouturn.png" alt="ห้ามกลับรถ" style="max-width: 100%; width: 320px; height: auto; border:1px solid #ddd; border-radius: 10px; padding:5px; margin-bottom:10px;">
+                <label class="option-box">
+                    <input type="radio" name="q12" value="ก"/> 
+                    <span> ก. ห้ามกลับรถ</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q12" value="ข"/>
+                    <span> ข. ห้ามเลี้ยวขวา</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q12" value="ค"/>
+                    <span> ค. ห้ามเข้า</span>
+                </label>
+            </div>
+
+            <div class="question-item">
+                <p>13. ป้ายจราจรประเภทบังคับนี้ มีความหมายว่าอย่างไร</p>
+                <img src="images/turnleftright.png" alt="บังคับเลี้ยวซ้าย หรือ ขวา" style="max-width: 100%; width: 320px; height: auto; border:1px solid #ddd; border-radius: 10px; padding:5px; margin-bottom:10px;">
+                <label class="option-box">
+                    <input type="radio" name="q13" value="ก"/> 
+                    <span> ก. ห้ามเลี้ยวซ้าย หรือ ขวา</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q13" value="ข"/>
+                    <span> ข. บังคับเลี้ยวซ้าย หรือ ขวา</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q13" value="ค"/>
+                    <span> ค. ด้านหน้าทางตัน</span>
+                </label>
+            </div>
+
+            <div class="question-item">
+                <p>14. ป้ายจราจรประเภทบังคับนี้ มีความหมายว่าอย่างไร</p>
+                <img src="images/speedlimit.png" alt="ห้ามขับความเร็วเกินกว่า 50 กม./ชม." style="max-width: 100%; width: 320px; height: auto; border:1px solid #ddd; border-radius: 10px; padding:5px; margin-bottom:10px;">
+                <label class="option-box">
+                    <input type="radio" name="q14" value="ก"/> 
+                    <span> ก. ห้ามขับความเร็วเกินกว่า 50 กม./ชม.</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q14" value="ข"/>
+                    <span> ข. ห้ามขับความเร็วต่ำกว่า 50 กม./ชม.</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q14" value="ค"/>
+                    <span> ค. ให้ทำความเร็ว 50 กม./ชม. เท่านั้น</span>
+                </label>
+            </div>
+
+            <div class="question-item">
+                <p>15. ป้ายจราจรประเภทบังคับนี้ มีความหมายว่าอย่างไร</p>
+                <img src="images/hightlimit.png" alt="ห้ามรถสูงเกิน 2.5 เมตร ผ่าน" style="max-width: 100%; width: 320px; height: auto; border:1px solid #ddd; border-radius: 10px; padding:5px; margin-bottom:10px;">
+                <label class="option-box">
+                    <input type="radio" name="q15" value="ก"/> 
+                    <span> ก. ห้ามรถกว้างเกิน 2.5 เมตร ผ่าน</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q15" value="ข"/>
+                    <span> ข. ห้ามรถสูงเกิน 2.5 เมตร ผ่าน</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q15" value="ค"/>
+                    <span> ค. ห้ามรถน้ำหนักเกิน 2.5 ตัน ผ่าน</span>
+                </label>
+            </div>
+
+            <div class="question-item">
+                <p>16. ป้ายจราจรประเภทบังคับนี้ มีความหมายว่าอย่างไร</p>
+                <img src="images/weight.png" alt="ห้ามรถบรรทุกหนักเกิน 10 ตัน" style="max-width: 100%; width: 320px; height: auto; border:1px solid #ddd; border-radius: 10px; padding:5px; margin-bottom:10px;">
+                <label class="option-box">
+                    <input type="radio" name="q16" value="ก"/> 
+                    <span> ก. ห้ามรถบรรทุก 10 ล้อ</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q16" value="ข"/>
+                    <span> ข. ห้ามรถบรรทุกหนักเกิน 10 ตัน</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q16" value="ค"/>
+                    <span> ค. ห้ามรถบรรทุกต่ำกว่า 10 ตัน</span>
+                </label>
+            </div>
+
+            <div class="question-item">
+                <p>17. ป้ายจราจรประเภทบังคับนี้ มีความหมายว่าอย่างไร</p>
+                <img src="images/nostop.png" alt="ห้ามหยุด" style="max-width: 100%; width: 320px; height: auto; border:1px solid #ddd; border-radius: 10px; padding:5px; margin-bottom:10px;">
+                <label class="option-box">
+                    <input type="radio" name="q17" value="ก"/> 
+                    <span> ก. ห้ามผ่าน</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q17" value="ข"/>
+                    <span> ข. ห้ามจอด</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q17" value="ค"/>
+                    <span> ค. ห้ามหยุด</span>
+                </label>
+            </div>
+
+            <div class="question-item">
+                <p>18. ป้ายจราจรประเภทบังคับนี้ มีความหมายว่าอย่างไร</p>
+                <img src="images/narrowbridge.png" alt="เตือนสะพานแคบ" style="max-width: 100%; width: 320px; height: auto; border:1px solid #ddd; border-radius: 10px; padding:5px; margin-bottom:10px;">
+                <label class="option-box">
+                    <input type="radio" name="q18" value="ก"/> 
+                    <span> ก. เตือนสะพานแคบ</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q18" value="ข"/>
+                    <span> ข. เตือนทางเบี่ยง</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q18" value="ค"/>
+                    <span> ค. เตือนทางคู่ขนาน</span>
+                </label>
+            </div>
+
+            <div class="question-item">
+                <p>19. ป้ายจราจรประเภทบังคับนี้ มีความหมายว่าอย่างไร</p>
+                <img src="images/dublesizeend.png" alt="เตือนสิ้นสุดทางคู่ขนาน" style="max-width: 100%; width: 320px; height: auto; border:1px solid #ddd; border-radius: 10px; padding:5px; margin-bottom:10px;">
+                <label class="option-box">
+                    <input type="radio" name="q19" value="ก"/> 
+                    <span> ก. เตือนเริ่มทางคู่ขนาน</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q19" value="ข"/>
+                    <span> ข. เตือนสิ้นสุดทางคู่ขนาน</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q19" value="ค"/>
+                    <span> ค. เตือนอุโมงค์</span>
+                </label>
+            </div>
+
+            <div class="question-item">
+                <p>20. ป้ายจราจรประเภทบังคับนี้ มีความหมายว่าอย่างไร</p>
+                <img src="images/schoolarea.png" alt="เตือนเขตโรงเรียนระวังเด็ก" style="max-width: 100%; width: 320px; height: auto; border:1px solid #ddd; border-radius: 10px; padding:5px; margin-bottom:10px;">
+                <label class="option-box">
+                    <input type="radio" name="q20" value="ก"/> 
+                    <span> ก. เตือนเขตโรงเรียนระวังเด็ก</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q20" value="ข"/>
+                    <span> ข. เตือนคนข้ามถนน</span>
+                </label>
+
+                <label class="option-box">
+                    <input type="radio" name="q20" value="ค"/>
+                    <span> ค. เตือนเขตก่อสร้าง</span>
+                </label>
+            </div>
+
+            <h3>ตอนที่ 2 ความรู้ทั่วไปเกี่ยวกับการขับขี่อย่างปลอดภัย</h3>
+            <h4><u>คำสั่ง : จงเลือกคำตอบลงในช่องกล่าวถูก เมื่อเห็นว่า กล่าวถูก และช่องกล่าวผิด เมื่อเห็นว่า กล่าวผิด</u></h4>
+
+            <div class="question-item">
+                <p>21. ก่อนจะนำรถออกไปใช้งานควรตรวจสอบเฉพาะระดับน้ำมันเครื่องเท่านั้น</p>
+                <label class="option-box"><input type="radio" name="q21" value="OK" /> กล่าวถูก</label>
+                <label class="option-box"><input type="radio" name="q21" value="NG" /> กล่าวผิด</label>
+            </div>
+
+            <div class="question-item">
+                <p>22. การขับรถบรรทุกขณะฝนตกควรเปิดสัญญาณไฟฉุกเฉินตลอดเวลาเพื่อให้รถคันอื่นมองเห็น</p>
+                <label class="option-box"><input type="radio" name="q22" value="OK" /> กล่าวถูก</label>
+                <label class="option-box"><input type="radio" name="q22" value="NG" /> กล่าวผิด</label>
+            </div>
+
+            <div class="question-item">
+                <p>23. ขับรถมาถึงสี่แยกซึ่งมีสัญญาณไฟเหลืองกระพริบอยู่ควรเหยียบคันเร่งให้รถวิ่งผ่านไปโดยเร็ว</p>
+                <label class="option-box"><input type="radio" name="q23" value="OK" /> กล่าวถูก</label>
+                <label class="option-box"><input type="radio" name="q23" value="NG" /> กล่าวผิด</label>
+            </div>
+
+            <div class="question-item">
+                <p>24. ในกรณีขับรถบรรทุกที่มีสินค้าหนักควรออกตัวด้วยเกียร์ 1 ทุกครั้ง</p>
+                <label class="option-box"><input type="radio" name="q24" value="OK" /> กล่าวถูก</label>
+                <label class="option-box"><input type="radio" name="q24" value="NG" /> กล่าวผิด</label>
+            </div>
+
+            <div class="question-item">
+                <p>25. การเติมน้ำกลั่นแบตเตอรี่ไม่ควรเติมเกินขีดบนและต่ำกว่าขีดล่าง</p>
+                <label class="option-box"><input type="radio" name="q25" value="OK" /> กล่าวถูก</label>
+                <label class="option-box"><input type="radio" name="q25" value="NG" /> กล่าวผิด</label>
+            </div>
+
+            <div class="question-item">
+                <p>26. กลับรถบริเวณทางร่วมทางแยกได้ถ้ามีเครื่องหมายจราจรอนุญาตให้กลับรถได้</p>
+                <label class="option-box"><input type="radio" name="q26" value="OK" /> กล่าวถูก</label>
+                <label class="option-box"><input type="radio" name="q26" value="NG" /> กล่าวผิด</label>
+            </div>
+
+            <div class="question-item">
+                <p>27. การบรรทุกของยื่นเกินกว่าความยาวของตัวรถในเวลากลางวันติดธงสีเขียวเรืองแสงรูปสี่เหลี่ยมผืนผ้า</p>
+                <label class="option-box"><input type="radio" name="q27" value="OK" /> กล่าวถูก</label>
+                <label class="option-box"><input type="radio" name="q27" value="NG" /> กล่าวผิด</label>
+            </div>
+
+            <div class="question-item">
+                <p>28. การขับรถผ่านเส้นทางหมอกลงจัดควรเปิดไฟหน้าต่ำทันที เพื่อให้รถคันอื่นสังเกตได้</p>
+                <label class="option-box"><input type="radio" name="q28" value="OK" /> กล่าวถูก</label>
+                <label class="option-box"><input type="radio" name="q28" value="NG" /> กล่าวผิด</label>
+            </div>
+
+            <div class="question-item">
+                <p>29. เมื่อจะเลี้ยวขวาให้ขับชิดทางด้านขวาแนวกึ่งกลางถนนก่อนถึงทางเลี้ยวไม่น้อยกว่า 30 เมตร</p>
+                <label class="option-box"><input type="radio" name="q29" value="OK" /> กล่าวถูก</label>
+                <label class="option-box"><input type="radio" name="q29" value="NG" /> กล่าวผิด</label>
+            </div>
+
+            <div class="question-item">
+                <p>30. ทางเดินรถที่แคบให้ผู้ขับขี่รถคันใหญ่กว่าหยุดรถให้ผู้ขับรถคันที่เล็กกว่าขับผ่านไปก่อน</p>
+                <label class="option-box"><input type="radio" name="q30" value="OK" /> กล่าวถูก</label>
+                <label class="option-box"><input type="radio" name="q30" value="NG" /> กล่าวผิด</label>
+            </div>
+
+                    
+            <h3>ตอนที่ 3: ความรู้ทั่วไปเกี่ยวกับเลขคณิตศาสตร์</h3>
+            <p><u>คำสั่ง: จงหาผลลัพธ์ของจำนวนเลขคณิตศาสตร์ต่อไปนี้</u></p>
+            <div class="question-section math-section">
+                <div class="question-item">
+                    <p>(ข้อ31). 125 - 52 = ?</p>
+                    <input type="number" name="q31" placeholder="กรอกคำตอบ" />
+                </div>
+
+                <div class="question-item">
+                    <p>(ข้อ32). 321 + 123 = ?</p>
+                    <input type="number" name="q32" placeholder="กรอกคำตอบ" />
+                </div>
+
+                <div class="question-item">
+                    <p>(ข้อ33). 80 ÷ 4 = ?</p>
+                    <input type="number" name="q33" placeholder="กรอกคำตอบ" />
+                </div>
+
+                <div class="question-item">
+                    <p>(ข้อ34). 140 x 10 = ?</p>
+                    <input type="number" name="q34" placeholder="กรอกคำตอบ" />
+                </div>
+
+                <div class="question-item">
+                    <p>(ข้อ35). 5 x 8 = ?</p>
+                    <input type="number" name="q35" placeholder="กรอกคำตอบ" />
+                </div>
+
+                <h3>ตอนที่ 4  ความรู้ทั่วไปเกี่ยวกับภาษาอังกฤษ </h3>
+                <h4><u>คำสั่ง : จงเขียนอักษรภาษาอังกฤษให้ตรงกับคำอ่านต่อไปนี้ </u></h4>
+                <div class="writing-section">
+                <p>ตัวอย่างเช่น: ดี เขียน .......D......</p>
+
+                <div class="writing-item">
+                        <span>36. ยู</span>
+                        <input type="text" name="q36" placeholder="เขียน...................." />
+                    </div>
+
+                    <div class="writing-item">
+                        <span>37. พี</span>
+                        <input type="text" name="q37" placeholder="เขียน...................." />
+                    </div>
+
+                    <div class="writing-item">
+                        <span>38. อี</span>
+                        <input type="text" name="q38" placeholder="เขียน...................." />
+                    </div>
+
+                    <div class="writing-item">
+                        <span>39. ดับเบิ้ลยู</span>
+                        <input type="text" name="q39" placeholder="เขียน...................." />
+                    </div>
+
+                    <div class="writing-item">
+                        <span>40. ไอ</span>
+                        <input type="text" name="q40" placeholder="เขียน...................." />
+                    </div>
+
+                    <div class="writing-item">
+                        <span>41. เค</span>
+                        <input type="text" name="q41" placeholder="เขียน....................">
+                    </div>
+
+                    <div class="writing-item">
+                        <span>42. เอช</span>
+                        <input type="text" name="q42" placeholder="เขียน....................">
+                    </div>
+
+                    <div class="writing-item">
+                        <span>43. อาร์</span>
+                        <input type="text" name="q43" placeholder="เขียน....................">
+                    </div>
+
+                    <div class="writing-item">
+                        <span>44. โอ</span>
+                        <input type="text" name="q44" placeholder="เขียน....................">
+                    </div>
+
+                    <div class="writing-item">
+                        <span>45. ที</span>
+                        <input type="text" name="q45" placeholder="เขียน....................">
+                    </div>
+
+                    <div class="writing-item">
+                        <span>46. เอ็น</span>
+                        <input type="text" name="q46" placeholder="เขียน....................">
+                    </div>
+
+                    <div class="writing-item">
+                        <span>47. เอ็กซ์</span>
+                        <input type="text" name="q47" placeholder="เขียน....................">
+                    </div>
+
+                    <div class="writing-item">
+                        <span>48. เอ็ม</span>
+                        <input type="text" name="q48" placeholder="เขียน....................">
+                    </div>
+
+                    <div class="writing-item">
+                        <span>49. จี</span>
+                        <input type="text" name="q49" placeholder="เขียน....................">
+                    </div>
+
+                    <div class="writing-item">
+                        <span>50. เอส</span>
+                        <input type="text" name="q50" placeholder="เขียน....................">
+                    </div>
+                </div>
+                <button type="submit" id="submitBtn">📱 ส่งคำตอบ</button>
+        </form>
+    </div>
+    
+    <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
+    import { getFirestore, doc, setDoc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyCSwpJDFRvLGBFK-f-T-epL19UwWqH7FJE",
+        authDomain: "examsystem-b748c.firebaseapp.com",
+        projectId: "examsystem-b748c",
+        storageBucket: "examsystem-b748c.appspot.com",
+        messagingSenderId: "219015872668",
+        appId: "1:219015872668:web:c20a7a3295b7841ae82d59"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // 1. ฟังก์ชันแสดงข้อมูลบน Header
+    function loadCandidateInfo() {
+        const fullname = sessionStorage.getItem("fullname");
+        const idcard = sessionStorage.getItem("idcard");
+        const attempt = parseInt(sessionStorage.getItem("attempt") || "0") + 1;
+
+        if (!fullname || !idcard) {
+            Swal.fire("ไม่พบข้อมูล", "กรุณาสแกน QR Code ใหม่", "error")
+                .then(() => window.location.href = "scan_to_theory.html");
+            return;
+        }
+
+        if (document.getElementById("display-fullname")) document.getElementById("display-fullname").innerText = fullname;
+        if (document.getElementById("display-idcard")) document.getElementById("display-idcard").innerText = idcard;
+        if (document.getElementById("display-attempt")) document.getElementById("display-attempt").innerText = attempt;
+    }
+
+    document.addEventListener("DOMContentLoaded", loadCandidateInfo);
+
+    // 2. เฉลยคำตอบ (Keys)
+    const correctAnswers = {
+        q1: "ค", q2: "ก", q3: "ค", q4: "ข", q5: "ข", q6: "ค", q7: "ข", q8: "ข", q9: "ค", q10: "ก",
+        q11: "ข", q12: "ก", q13: "ข", q14: "ก", q15: "ข", q16: "ข", q17: "ค", q18: "ก", q19: "ข", q20: "ก",
+        q21: "NG", q22: "NG", q23: "NG", q24: "OK", q25: "OK", q26: "OK", q27: "NG", q28: "OK", q29: "OK", q30: "OK",
+        q31: "73", q32: "444", q33: "20", q34: "1400", q35: "40", q36: "u", q37: "p", q38: "e", q39: "w", q40: "i",
+        q41: "k", q42: "h", q43: "r", q44: "o", q45: "t", q46: "n", q47: "x", q48: "m", q49: "g", q50: "s",
+    };
+
+    // 3. ส่วนส่งข้อสอบ
+    document.getElementById("questionsForm").addEventListener("submit", async function(e) {
+        e.preventDefault();
+        
+        Swal.fire({ title: 'กำลังบันทึก...', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } });
+
+        let score = 0;
+        const totalQuestions = Object.keys(correctAnswers).length;
+        const formData = new FormData(e.target);
+
+        // ตรวจคำตอบ
+        for (let i = 1; i <= totalQuestions; i++) {
+            const name = `q${i}`;
+            const userAns = formData.get(name)?.toString().trim().toLowerCase() || "";
+
+            if (userAns === "") {
+                Swal.fire("ทำข้อสอบไม่ครบ", `ข้อ ${i} ยังไม่ได้ตอบ`, "warning");
+                return;
+            }
+            if (userAns === correctAnswers[name].toLowerCase()) {
+                score += 2;
+            }
+        }
+
+        // คำนวณรอบและคะแนนตามเงื่อนไข
+        let attempt = parseInt(sessionStorage.getItem("attempt") || "0") + 1;
+        let finalScore = (attempt >= 2 && score > 70) ? 70 : score;
+        const results = finalScore >= 70 ? "ผ่าน" : "ไม่ผ่าน";
+
+        // ดึงข้อมูล 12 รายการจาก Session
+        const student_id = sessionStorage.getItem("student_id") || "";
+        const fullname = sessionStorage.getItem("fullname") || "";
+        const idcard = sessionStorage.getItem("idcard") || "";
+        const company = sessionStorage.getItem("company") || "";
+        const yard = sessionStorage.getItem("yard") || "";
+        const project = sessionStorage.getItem("project") || "";
+        const plant = sessionStorage.getItem("plant") || "";
+        const category_id = sessionStorage.getItem("category_id") || "";
+        const category_name = sessionStorage.getItem("category_name") || "";
+        const subject_id = sessionStorage.getItem("subject_id") || "";
+        const subject_name = sessionStorage.getItem("subject_name") || "";
+        const testdate = sessionStorage.getItem("testdate") || "";
+
+        const recruit_id = `${student_id}_${subject_id}_${testdate.replace(/\//g, '-')}`;
+
+        try {
+            const docRef = doc(db, "data_recruit", recruit_id);
+            const docSnap = await getDoc(docRef);
+            const existingData = docSnap.exists() ? docSnap.data() : {};
+
+            const saveData = {
+                recruit_id,
+                student_id,
+                fullname,
+                idcard,
+                company,
+                yard,
+                project,
+                plant,
+                category_id,
+                category_name,
+                subject_id,
+                subject_name,
+                testdate,
+                // หยอดคะแนนลงช่องที่ถูกต้อง
+                attempt_score1: attempt === 1 ? finalScore : (existingData.attempt_score1 || ""),
+                attempt_score2: attempt === 2 ? finalScore : (existingData.attempt_score2 || ""),
+                attempt_score3: attempt === 3 ? finalScore : (existingData.attempt_score3 || ""),
+                results,
+                updatedAt: serverTimestamp()
+            };
+
+            await setDoc(docRef, saveData, { merge: true });
+            sessionStorage.setItem("attempt", attempt);
+
+            Swal.fire({
+                title: results === "ผ่าน" ? "ยินดีด้วย!" : "พยายามอีกครั้ง",
+                text: `คะแนนของคุณคือ ${finalScore}`,
+                icon: results === "ผ่าน" ? "success" : "warning"
+            }).then(() => {
+                if (results === "ผ่าน" || attempt >= 3) {
+                    sessionStorage.clear();
+                    window.location.href = "register_recruit.html";
+                } else {
+                    window.location.reload();
+                }
+            });
+
+        } catch (error) {
+            console.error(error);
+            Swal.fire("ผิดพลาด", "ไม่สามารถเชื่อมต่อฐานข้อมูลได้", "error");
+        }
+    });
+</script>
+</body>
+</html>

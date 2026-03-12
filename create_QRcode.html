@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สร้างคิวอาร์โค้ดเข้าสอบ : Create QR</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun&display=swap">
+
+    <style>
+        /* สไตล์ Modern UI แบบที่คุณชอบ */
+        body { font-family: 'Sarabun', sans-serif; background: #f4f7f6; padding: 20px; }
+        .admin-panel { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 1000px; margin: auto; font-family: 'Sarabun', sans-serif; }
+        .header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid #007bff; padding-bottom: 15px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 12px; border: 1px solid #eee; text-align: center; }
+        th { background: #007bff; color: white; }
+        .btn-print { background: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; font-family: 'Sarabun', sans-serif;}
+        
+        /* สไตล์สำหรับใบปริ้น QR */
+        #print-area { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 30px; }
+        .qr-card { border: 2px solid #333; padding: 15px; width: 220px; text-align: center; border-radius: 8px; background: #fff; }
+        @media print {
+            body * { visibility: hidden; }
+            #print-area, #print-area * { visibility: visible; }
+            #print-area { position: absolute; left: 0; top: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="admin-panel">
+    <div class="header-flex">
+        <h2>ระบบสร้างคิวอาร์โค้ดเข้าสอบ</h2>
+        <div style="display: flex; gap: 10px;">
+            <select id="selectSubject" style="padding: 8px; border-radius: 5px; width: 250px;">
+                <option value="">-- เลือกวิชาที่จะให้สอบ --</option>
+                <option value="R-40-022-05|ทฤษฎีการขับขี่ปลอดภัย|CAT01|Recruit">สอบทฤษฎี(Theory)</option>
+                <option value="R-40-003-03|สอบปฏิบัติ|CAT02|Practical">สอบปฏิบัติ (Practical)</option>
+            </select>
+            <button class="btn-print" onclick="generateBatchQR()">สร้าง QR ทั้งหมดที่เลือก</button>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th><input type="checkbox" id="selectAll"></th>
+                <th>วันที่สอบ</th>
+                <th>ชื่อ-นามสกุล</th>
+                <th>บริษัท</th>
+                <th>ลานจอด</th>
+            </tr>
+        </thead>
+        <tbody id="dataTable">
+            </tbody>
+    </table>
+</div>
+
+<div id="print-area"></div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
+    import { getFirestore, collection, query, orderBy, getDocs } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyCSwpJDFRvLGBFK-f-T-epL19UwWqH7FJE",
+        authDomain: "examsystem-b748c.firebaseapp.com",
+        projectId: "examsystem-b748c",
+        storageBucket: "examsystem-b748c.appspot.com",
+        messagingSenderId: "219015872668",
+        appId: "1:219015872668:web:c20a7a3295b7841ae82d59",
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // 1. โหลดข้อมูลจากต้นน้ำ (recruitment)
+    async function loadRecruits() {
+        const q = query(collection(db, "recruitment"), orderBy("testdate", "desc"));
+        const snapshot = await getDocs(q);
+        const tableBody = document.getElementById("dataTable");
+        tableBody.innerHTML = "";
+
+        snapshot.forEach((doc) => {
+            const d = doc.data();
+            const row = `
+                <tr>
+                    <td><input type="checkbox" class="user-chk" 
+                        data-id="${doc.id}" 
+                        data-fullname="${d.fullname}" 
+                        data-idcard="${d.idcard}" 
+                        data-company="${d.company}"
+                        data-yard="${d.yard}"
+                        data-project="${d.project}"
+                        data-plant="${d.plant}"
+                        data-testdate="${d.testdate}"></td>
+                    <td>${d.testdate}</td>
+                    <td>${d.fullname}</td>
+                    <td>${d.company}</td>
+                    <td>${d.yard}</td>
+                </tr>
+            `;
+            tableBody.innerHTML += row;
+        });
+    }
+
+    // 2. ฟังก์ชันรวมร่างข้อมูลและสร้าง QR
+    window.generateBatchQR = () => {
+        const selected = document.querySelectorAll('.user-chk:checked');
+        const subData = document.getElementById("selectSubject").value;
+        const printArea = document.getElementById("print-area");
+
+        if (selected.length === 0 || !subData) {
+            Swal.fire("แจ้งเตือน", "กรุณาเลือกรายชื่อและวิชาสอบ", "warning");
+            return;
+        }
+
+        const [subId, subName, catId, catName] = subData.split('|');
+        printArea.innerHTML = ""; 
+
+        selected.forEach((chk) => {
+            // แพ็กข้อมูล 12 รายการตามที่คุณต้องการ
+            const info = {
+                student_id: chk.dataset.id,
+                fullname: chk.dataset.fullname,
+                idcard: chk.dataset.idcard,
+                company: chk.dataset.company,
+                yard: chk.dataset.yard,
+                project: chk.dataset.project,
+                plant: chk.dataset.plant,
+                testdate: chk.dataset.testdate,
+                subject_id: subId,
+                subject_name: subName,
+                category_id: catId,
+                category_name: catName
+            };
+
+            // สร้าง URL ที่จะใช้สแกน (ปลายทางคือหน้า register_recruit หรือ scan_to_theory)
+            const params = new URLSearchParams(info).toString();
+            const scanUrl = `https://examsystem-b748c.web.app/scan_to_theory.html?${params}`;
+
+            const qrDivId = `qr-${info.student_id}`;
+            printArea.innerHTML += `
+                <div class="qr-card">
+                    <div id="${qrDivId}" style="display:flex; justify-content:center; margin-bottom:10px;"></div>
+                    <div style="font-size:12px; font-weight:bold;">${info.fullname}</div>
+                    <div style="font-size:10px;">วิชา: ${info.subject_name}</div>
+                    <div style="font-size:10px;">วันที่: ${info.testdate}</div>
+                </div>
+            `;
+
+            // เจน QR Code ทันที
+            setTimeout(() => {
+                new QRCode(document.getElementById(qrDivId), {
+                    text: scanUrl,
+                    width: 120,
+                    height: 120
+                });
+            }, 100);
+        });
+
+        setTimeout(() => { window.print(); }, 1000);
+    };
+
+    document.getElementById("selectAll").onclick = (e) => {
+        document.querySelectorAll('.user-chk').forEach(c => c.checked = e.target.checked);
+    };
+
+    loadRecruits();
+</script>
+</body>
+</html>
